@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Analytics } from '@vercel/analytics/next'
 import { client } from '@/sanity/lib/client'
 import { settingsQuery } from '@/sanity/lib/queries'
 import { RichText } from '../components/RichText'
@@ -27,6 +28,8 @@ export default async function MainLayout({
         </nav>
       </header>
       {children}
+      {/* Vercel Web Analytics: only on the public site, so /studio visits are not counted */}
+      <Analytics />
     </>
   )
 }
